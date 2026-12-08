@@ -1,6 +1,6 @@
-# pcstream ![CI](../../actions/workflows/ci.yml/badge.svg)
+# pcs ![CI](../../actions/workflows/ci.yml/badge.svg)
 
-This is the pcstream project.
+This is the pcs project.
 
 # Building and installing
 
