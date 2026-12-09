@@ -1,6 +1,6 @@
 # pcs ![CI](../../actions/workflows/ci.yml/badge.svg)
 
-This is the pcs project.
+This is the pcs project. A dynamic point cloud streaming client, work as an extension of DASH.
 
 # Building and installing
 
