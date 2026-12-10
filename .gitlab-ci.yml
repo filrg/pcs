@@ -1,0 +1,13 @@
+stages:
+  - test
+
+docker-check:
+  stage: test
+  image: ubuntu:22.04
+  tags:
+    - pcs
+  script:
+    - echo "GitLab Runner is working"
+    - cat /etc/os-release
+    - cmake --version || true
+    - echo "Docker executor test successful"
