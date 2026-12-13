@@ -20,7 +20,7 @@
 int main(void)
 {
   pcs_bw_t           dles   = 0;
-  pcs_bw_t           rdls[] = {1000000, 2000000, 6000000}; // Bytes/s
+  pcs_bw_t           rdls[] = {1000000, 2000000, 500000, 6000000}; // Bytes/s
   pcs_bw_estimator_t bwes   = {0};
 
   PCSTREAM_CHECK_FATAL(
