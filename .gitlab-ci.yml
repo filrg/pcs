@@ -26,7 +26,7 @@ coverage:
     - lint
   script:
     - apt-get update
-    - apt-get install -y build-essential cmake git lcov libgpac-dev libcurl4-openssl-dev
+    - apt-get install -y build-essential cmake git pkg-config lcov libgpac-dev libcurl4-openssl-dev
     - cmake --preset=ci-coverage
     - cmake --build build/coverage -j 2
     - cd build/coverage && ctest --output-on-failure --no-tests=error -j 2
@@ -46,7 +46,7 @@ sanitize:
     CC: clang-15
   script:
     - apt-get update
-    - apt-get install -y build-essential cmake git clang-15 libgpac-dev libcurl4-openssl-dev
+    - apt-get install -y build-essential cmake git pkg-config clang-15 libgpac-dev libcurl4-openssl-dev
     - cmake --preset=ci-sanitize
     - cmake --build build/sanitize -j 2
     - cd build/sanitize && ctest --output-on-failure --no-tests=error -j 2
@@ -79,7 +79,7 @@ test:
       - BUILD_SHARED_LIBS: ["YES", "NO"]
   script:
     - apt-get update
-    - apt-get install -y build-essential cmake git libgpac-dev libcurl4-openssl-dev clang-tidy-15 cppcheck
+    - apt-get install -y build-essential cmake git pkg-config libgpac-dev libcurl4-openssl-dev clang-tidy-15 cppcheck
     - update-alternatives --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-15 100
     - cmake --preset=ci-ubuntu -D BUILD_SHARED_LIBS=${BUILD_SHARED_LIBS}
     - cmake --build build --config Release -j 2
