@@ -62,7 +62,7 @@ wasm:
     - lint
   script:
     - apt-get update
-    - apt-get install -y cmake emscripten
+    - apt-get install -y git cmake emscripten
     - emcmake cmake -S . -B build/wasm -D BUILD_EXAMPLES=TRUE
     - cmake --build build/wasm -j 2
   artifacts:
