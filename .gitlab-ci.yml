@@ -1,4 +1,14 @@
 
+# Run the full pipeline only for pushes to the default branch and for
+# merge requests. Feature-branch pushes (agent iteration) match no rule
+# below, so GitLab creates no pipeline for them and the self-hosted
+# runner stays free. Mirrors the GitHub Actions setup (.github/workflows).
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - when: never
+
 stages:
   - lint
   - verify
