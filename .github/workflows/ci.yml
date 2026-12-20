@@ -44,7 +44,8 @@ jobs:
         && sudo apt-get install lcov -q -y
 
     - name: Install dependencies
-      run: sudo apt-get install libgpac-dev libcurl4-openssl-dev -y
+      run: sudo apt-get update -q
+        && sudo apt-get install libgpac-dev libcurl4-openssl-dev -y
 
     - name: Configure
       run: cmake --preset=ci-coverage
@@ -76,7 +77,8 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Install dependencies
-      run: sudo apt-get install libgpac-dev libcurl4-openssl-dev -y
+      run: sudo apt-get update -q
+        && sudo apt-get install libgpac-dev libcurl4-openssl-dev -y
 
     - name: Configure
       run: cmake --preset=ci-sanitize
@@ -108,7 +110,8 @@ jobs:
     - uses: actions/checkout@v4
 
     - name: Install dependencies
-      run: sudo apt-get install emscripten -y
+      run: sudo apt-get update -q
+        && sudo apt-get install emscripten -y
 
     - name: Configure
       run: emcmake cmake -S . -B build/wasm -D BUILD_EXAMPLES=TRUE
@@ -136,11 +139,14 @@ jobs:
     
     - name: Install dependencies
       if: matrix.os == 'ubuntu-22.04'
-      run: sudo apt-get install libgpac-dev libcurl4-openssl-dev -y
+      run: sudo apt-get update -q
+        && sudo apt-get install libgpac-dev libcurl4-openssl-dev -y
 
     - name: Install static analyzers
       if: matrix.os == 'ubuntu-22.04'
       run: >-
+        sudo apt-get update -q
+
         sudo apt-get install clang-tidy-15 cppcheck -y -q
 
         sudo update-alternatives --install
