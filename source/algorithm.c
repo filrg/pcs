@@ -166,7 +166,10 @@ static _pcs_path_t _pcs_path_addition_assign(_pcs_path_t *self,
 {
   self->cost += n.cost;
   self->value += n.value;
-  self->version_choose[self->index++] = n.version;
+  if (self->index < self->n_mod)
+  {
+    self->version_choose[self->index++] = n.version;
+  }
   return *self;
 }
 static _pcs_path_t _pcs_path_assign(_pcs_path_t *self,
@@ -254,7 +257,7 @@ static void _pcs_graph_pulse(_pcs_graph_t *self,
 
   if (check_feasibility(&self->matrix[i][j],
                         &node_v,
-                        &self->Rcons) == PCSTREAM_TRUE)
+                        &self->Rcons) == PCSTREAM_FALSE)
     check = PCSTREAM_TRUE;
 
   if (check_bounds(&self->matrix[i][j], &node_v, &self->Q_val) ==
@@ -267,7 +270,7 @@ static void _pcs_graph_pulse(_pcs_graph_t *self,
   node_v.addition_assign(&node_v, self->matrix[i][j]);
   if (i == self->n_mod - 1)
   {
-    *v_s        = node_v;
+    v_s->assign(v_s, node_v);
     self->Q_val = v_s->value;
     return;
   }
@@ -438,6 +441,7 @@ pcs_ret_t pcs_dp_based_solution(pcs_count_t        n_mod,
   _pcs_path_t  v_s           = {0};
   _pcs_graph_t G             = {0};
   int          number_labels = 0;
+  pcs_bool_t   path_found    = PCSTREAM_TRUE;
 
   number_labels              = PCSTREAM_DP_BASED_NUMBER_LABEL;
 
@@ -458,8 +462,11 @@ pcs_ret_t pcs_dp_based_solution(pcs_count_t        n_mod,
   for (pcs_count_t i = 0; i < n_mod; i++)
   {
     int ver = v_s.version_choose[i];
-    if (ver == -1)
+    if (ver < 0)
+    {
+      path_found   = PCSTREAM_FALSE;
       selection[i] = 0;
+    }
     else
       selection[i] = (pcs_lod_version_t)ver;
   }
@@ -467,6 +474,9 @@ pcs_ret_t pcs_dp_based_solution(pcs_count_t        n_mod,
   _graph_destroy(&G);
   _pcs_path_destroy(&node_v);
   _pcs_path_destroy(&v_s);
+
+  if (path_found == PCSTREAM_FALSE)
+    return PCSTREAM_RET_FAIL;
 
   return PCSTREAM_RET_SUCCESS;
 }
